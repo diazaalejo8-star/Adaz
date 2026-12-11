@@ -57,11 +57,45 @@ const schedule=[['Lunes','Saber Matemáticas + IELTS Reading','50 min: clase act
 let st={};try{st=JSON.parse(localStorage.getItem(STORE)||'{}')}catch{}st.seen=st.seen||{};st.answers=st.answers||{};st.sessions=st.sessions||[];st.errors=st.errors||[];st.reviews=st.reviews||[];st.done=st.done||[];st.level=st.level||{};st.mocks=st.mocks||[];let active=null;
 function save(){localStorage.setItem(STORE,JSON.stringify(st))}
 function allQuestions(track,area){let out=[];const old=window.ADAZCalendarTestBank||window.ADAZExamBank||window.adazExamBank;if(track==='icfes'&&Array.isArray(old)){out=old.filter(q=>area==='Todas'||q.area===area).map(q=>({id:q.id||q.text,area:q.area,text:q.text,opts:q.opts||q.options,a:q.a??q.answer,why:q.why||q.explanation||'',tag:q.tag||'Banco ADAZ',source:'Banco ADAZ original'})).filter(q=>q.opts&&Number.isInteger(q.a))}if(track==='icfes'&&window.ADAZCalendarTests?.questions)out=window.ADAZCalendarTests.questions.filter(q=>area==='Todas'||q.area===area);return out}
-function generated(track,area,count,seed){const c=curricula[track],topics=c.lessons.filter(l=>area==='Todas'||l[0]===area);if(!topics.length)return[];let out=[];for(let i=0;i<count;i++){let ix=(seed+i*7)%topics.length,l=topics[ix];const [name,title,body,example,errors]=l;let question,opts,a,why;const m=title.toLowerCase();if(track==='icfes'&&name==='Matemáticas'&&m.includes('porcent')){let base=100+((seed*13+i*17)%40)*10,p=[5,10,15,20,25,30,35,40][(seed+i)%8],correct=base*p/100;question='¿Cuánto es '+p+'% de '+base+'?';opts=[correct,correct+base/10,correct-base/10,base-p].map(x=>Number.isInteger(x)?String(x):x.toFixed(1));a=0;why=p+'% = '+p+'/100; '+base+' × '+p+'/100 = '+correct+'.';}
-else if(track==='icfes'&&name==='Matemáticas'&&m.includes('funcion')){let fixed=2000+((seed+i)%6)*500,rate=700+((seed+i*3)%8)*100,k=2+((seed+i)%7),correct=fixed+rate*k;question='Una tarifa tiene un costo fijo de $'+fixed+' y suma $'+rate+' por unidad. ¿Cuánto cuesta '+k+' unidades?';opts=[correct,rate*k,fixed*k,fixed+rate].map(x=>'$'+x.toLocaleString('es-CO'));a=0;why='Costo total = fijo + variable: '+fixed+' + ('+rate+' × '+k+') = '+correct+'.';}
-else if(track==='icfes'&&name==='Matemáticas'&&m.includes('estad')){let nums=[8+(seed%5),12+(i%4),14+(seed%3),18+(i%5),20+(seed%6)].sort((a,b)=>a-b),correct=nums[2];question='Datos ordenados: '+nums.join(', ')+'. ¿Cuál es la mediana?';opts=[correct,nums[1],nums[3],nums.reduce((x,y)=>x+y,0)/5].map(String);a=0;why='Hay cinco valores; el tercero en orden es '+correct+'.';}
-else {let mode=(seed+i)%4;if(mode===0){question='¿Qué principio se aplica mejor al tema “'+title+'”?';opts=[ 'Relacionar la evidencia y las condiciones del problema con el concepto explicado.','Elegir la afirmación más absoluta sin revisar las condiciones.','Usar una experiencia aislada como regla universal.','Sustituir la evidencia por una opinión personal.'];a=0;why='El concepto exige aplicar evidencia y condiciones; los distractores absolutizan, generalizan o sustituyen evidencia.'}else if(mode===1){question='En una pregunta sobre “'+title+'”, ¿qué estrategia reduce el error de interpretación?';opts=['Identificar datos, contexto y qué conclusión permite realmente la información.','Responder con información externa aunque contradiga el texto.','Confundir una hipótesis con el resultado demostrado.','Ignorar unidades, población o condiciones.'];a=0;why='La lectura cuidadosa delimita la conclusión a los datos y condiciones dados.'}else if(mode===2){question='¿Cuál de estas prácticas ayuda a dominar “'+title+'”?';opts=['Recuperar el concepto sin apuntes, aplicarlo a un caso nuevo y corregir con explicación.','Releer pasivamente sin comprobar comprensión.','Memorizar la letra de una respuesta sin razonamiento.','Repetir el mismo ítem hasta recordar su posición.'];a=0;why='Recuperación activa, transferencia y retroalimentación comprueban aprendizaje más profundo.'}else{question='¿Qué error conceptual se debe evitar al estudiar “'+title+'”?';opts=['Dar una conclusión más amplia que la evidencia disponible.','Comprobar unidades y supuestos.','Distinguir dato, inferencia y opinión.','Explicar por qué un distractor no se sostiene.'];a=0;why='Una conclusión debe ajustarse al alcance de la evidencia; las otras opciones son buenas prácticas.'}
-out.push({id:track+'-'+area+'-'+seed+'-'+i,area:name,tag:title,text:question,opts,a,why,source:'ADAZ · práctica original contextual',lesson:l})}return out}
+function generated(track,area,count,seed){
+ const c=curricula[track];
+ const topics=c.lessons.filter(l=>area==='Todas'||l[0]===area);
+ if(!topics.length)return [];
+ const out=[];
+ for(let i=0;i<count;i++){
+  const l=topics[(seed+i*7)%topics.length];
+  const name=l[0],title=l[1],body=l[2],example=l[3],errors=l[4];
+  let question,opts,correct,why;
+  if(track==='icfes'&&name==='Matemáticas'&&title.toLowerCase().includes('porcent')){
+   const base=100+((seed*13+i*17)%40)*10;
+   const pct=[5,10,15,20,25,30,35,40][(seed+i)%8];
+   correct=base*pct/100;question='¿Cuánto es '+pct+'% de '+base+'?';
+   opts=[correct,correct+base/10,correct-base/10,base-pct].map(x=>Number.isInteger(x)?String(x):x.toFixed(1));
+   why=pct+'% = '+pct+'/100; '+base+' × '+pct+'/100 = '+correct+'.';
+  }else if(track==='icfes'&&name==='Matemáticas'&&title.toLowerCase().includes('funcion')){
+   const fixed=2000+((seed+i)%6)*500,rate=700+((seed+i*3)%8)*100,k=2+((seed+i)%7);
+   correct=fixed+rate*k;question='Una tarifa tiene un costo fijo de $'+fixed+' y suma $'+rate+' por unidad. ¿Cuánto cuesta '+k+' unidades?';
+   opts=[correct,rate*k,fixed*k,fixed+rate].map(x=>'$'+x.toLocaleString('es-CO'));
+   why='Costo total = fijo + variable: '+fixed+' + ('+rate+' × '+k+') = '+correct+'.';
+  }else if(track==='icfes'&&name==='Matemáticas'&&title.toLowerCase().includes('estad')){
+   const nums=[8+(seed%5),12+(i%4),14+(seed%3),18+(i%5),20+(seed%6)].sort((a,b)=>a-b);
+   correct=nums[2];question='Datos ordenados: '+nums.join(', ')+'. ¿Cuál es la mediana?';
+   opts=[correct,nums[1],nums[3],nums.reduce((x,y)=>x+y,0)/5].map(String);
+   why='Hay cinco valores; el tercero en orden es '+correct+'.';
+  }else{
+   question='Según la lección «'+title+'», ¿qué afirmación está mejor respaldada?';
+   correct=body.split('.')[0]+'.';
+   opts=[correct,'La idea opuesta a la explicación de la lección, sin evidencia adicional.','Una conclusión universal que ignora las condiciones y límites descritos.','Una opinión o ejemplo aislado que no demuestra el principio explicado.'];
+   why='La respuesta se obtiene de la explicación integrada: '+body+' Ejemplo: '+example;
+  }
+  const pos=(seed+i*3)%4;
+  const correctText=opts[0];
+  opts=[correctText,opts[1],opts[2],opts[3]];
+  if(pos!==0){const temp=opts[pos];opts[pos]=opts[0];opts[0]=temp;}
+  out.push({id:track+'-'+area+'-'+seed+'-'+i,area:name,tag:title,text:question,opts,a:pos,why,source:'ADAZ · práctica original contextual',lesson:l});
+ }
+ return out;
+}
 function pool(track,area,n){let base=allQuestions(track,area),remaining=base.filter(q=>!st.seen[q.id]);let seed=(st.sessions.length*19+st.mocks.length*31+Date.now()%997)%100000;let gen=generated(track,area,Math.max(n*3,80),seed);let q=[...remaining,...gen.filter(x=>!st.seen[x.id])];return q.slice(0,n)}
 function lessonCard(track,area){const c=curricula[track],ls=c.lessons.filter(l=>area==='Todas'||l[0]===area);return ls.map((l,i)=>'<article class="av3-lesson"><div class="av3-tag">'+esc(l[0])+'</div><h4>'+esc(l[1])+'</h4><p>'+esc(l[2])+'</p><div class="av3-example"><b>Ejemplo / aplicación</b><p>'+esc(l[3])+'</p></div><details><summary>Errores frecuentes y cómo evitarlos</summary><p>'+esc(l[4])+'</p></details><button data-lesson-done="'+track+'|'+i+'">Marcar lección estudiada</button></article>').join('')}
 function render(){let root=document.querySelector('#adaz-academy-v3');if(!root){root=document.createElement('section');root.id='adaz-academy-v3';let curr=page.querySelector('#adaz-study-system')||page.querySelector('#adaz-curriculum');if(curr)curr.insertAdjacentElement('afterend',root);else page.append(root)}let track=st.track||'icfes',area=st.area||'Todas';const c=curricula[track],total=Object.values(st.seen).length,errs=st.errors.length,rev=st.reviews.filter(x=>x.next<=TODAY()&&!x.mastered);root.innerHTML='<div class="av3"><header><div><small>ADAZ ACADEMY · SISTEMA INTEGRAL</small><h2>Aprende de verdad. Practica sin quedarte sin preguntas.</h2><p>Lecciones dentro de ADAZ, práctica organizada por competencia, sesiones con corrección explicada, simulacros acumulativos y seguimiento local. Los recursos externos son bibliografía opcional, no requisito para usar el sistema.</p></div><div class="av3-stat"><b>'+st.sessions.length+'</b><span>sesiones</span><b>'+total+'</b><span>preguntas respondidas</span><b>'+errs+'</b><span>errores registrados</span></div></header><nav class="av3-tabs"><button data-tab="plan">Plan y progreso</button><button data-tab="lesson">Lecciones</button><button data-tab="practice">Practicar</button><button data-tab="mock">Simulacros</button><button data-tab="review">Repasos</button><button data-tab="sources">Biblioteca</button></nav><div id="av3-view"></div></div>';
