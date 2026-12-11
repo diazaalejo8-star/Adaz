@@ -61,7 +61,7 @@ jobs:
           if "WindowInsets.Type.displayCutout()" not in activity:
               raise SystemExit("Android display-cutout insets are not handled")
           build = Path("android/app/build.gradle").read_text(encoding="utf-8")
-          if build.count("versionCode 14") != 3 or "versionName '1.4.1'" not in build:
+          if build.count("versionCode 14") != 2 or "versionName '1.4.1'" not in build:
               raise SystemExit("Android update version must be 1.4.1 / versionCode 14")
           if "const CACHE = 'adaz-shell-v64';" not in sw:
               raise SystemExit("Android layout release must refresh the offline cache")
@@ -108,8 +108,8 @@ jobs:
           if "adaz-health-five-day.js?v=1.3.9" not in html or "adaz-study-system-v2.js?v=1.3.9" not in html or "adaz-study-system-v3.js?v=1.4.1" not in html:
               raise SystemExit("New Health and Academy modules are not loaded by the app")
           build_workflow = Path(".github/workflows/build-adaz-apks.yml").read_text(encoding="utf-8")
-          if "app-personal-debug.apk" not in build_workflow or "app-family-debug.apk" not in build_workflow or "actions/upload-artifact@v4" not in build_workflow:
-              raise SystemExit("Downloadable PC APK artifact packaging is missing")
+          if "app-personal-debug.apk" not in build_workflow or "app-family-debug.apk" in build_workflow or "assembleFamilyDebug" in build_workflow or "actions/upload-artifact@v4" not in build_workflow:
+              raise SystemExit("Personal APK packaging must exist without a Family APK build")
           if "const CACHE = 'adaz-shell-v64';" not in sw:
               raise SystemExit("Service worker cache version was not refreshed")
 
