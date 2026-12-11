@@ -1,4 +1,4 @@
-name: Build ADAZ Personal + ADAZ Family APKs
+name: Build ADAZ Personal APK
 
 on:
   push:
@@ -6,14 +6,12 @@ on:
     paths:
       - 'android/**'
       - 'index.html'
-      - 'family.html'
-      - 'adaz-family.js'
-      - 'adaz-family-link.js'
       - 'manifest*.webmanifest'
       - 'sw.js'
       - 'adaz-*.js'
       - 'adaz-*.css'
       - '.github/workflows/build-adaz-apks.yml'
+      - 'android/app/build.gradle'
   workflow_dispatch:
 
 permissions:
@@ -52,26 +50,22 @@ jobs:
             node --check "$file"
           done
 
-      - name: Build separate Personal and Family debug APKs
+      - name: Build Personal debug APK only
         working-directory: android
-        run: gradle --no-daemon assemblePersonalDebug assembleFamilyDebug
+        run: gradle --no-daemon assemblePersonalDebug
 
       - name: Verify APK version metadata
         run: |
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
-          for APK in \
-            android/app/build/outputs/apk/personal/debug/app-personal-debug.apk \
-            android/app/build/outputs/apk/family/debug/app-family-debug.apk; do
-            "$AAPT" dump badging "$APK" | grep -F "versionCode='14' versionName='1.4.1'"
-            sha256sum "$APK"
-          done
+          APK=android/app/build/outputs/apk/personal/debug/app-personal-debug.apk
+          "$AAPT" dump badging "$APK" | grep -F "versionCode='14' versionName='1.4.1'"
+          sha256sum "$APK"
 
-      - name: Upload both separate APKs
+      - name: Upload Personal APK only
         uses: actions/upload-artifact@v4
         with:
-          name: ADAZ-v1.4.1-Personal-and-Family-APKs
+          name: ADAZ-v1.4.1-Personal-APK
           if-no-files-found: error
           path: |
             android/app/build/outputs/apk/personal/debug/app-personal-debug.apk
-            android/app/build/outputs/apk/family/debug/app-family-debug.apk
           retention-days: 30
