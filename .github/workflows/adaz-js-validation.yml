@@ -61,9 +61,9 @@ jobs:
           if "WindowInsets.Type.displayCutout()" not in activity:
               raise SystemExit("Android display-cutout insets are not handled")
           build = Path("android/app/build.gradle").read_text(encoding="utf-8")
-          if build.count("versionCode 13") != 3 or "versionName '1.4.0'" not in build:
-              raise SystemExit("Android update version must be 1.4.0 / versionCode 13")
-          if "const CACHE = 'adaz-shell-v63';" not in sw:
+          if build.count("versionCode 14") != 3 or "versionName '1.4.1'" not in build:
+              raise SystemExit("Android update version must be 1.4.1 / versionCode 14")
+          if "const CACHE = 'adaz-shell-v64';" not in sw:
               raise SystemExit("Android layout release must refresh the offline cache")
 
           if re.search(r"(?<!\$)\$\([^)]*\)\.forEach", html):
