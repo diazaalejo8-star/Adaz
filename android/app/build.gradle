@@ -28,17 +28,7 @@ android {
             buildConfigField 'String', 'AUTH_REDIRECT_URI', '"adazpersonal://auth-callback"'
             manifestPlaceholders = [authScheme: 'adazpersonal']
         }
-        family {
-            dimension 'edition'
-            applicationId 'com.adaz.family'
-            versionCode 14
-            versionName '1.4.1'
-            resValue 'string', 'app_name', 'ADAZ Family'
-            buildConfigField 'String', 'START_URL', '"https://diazaalejo8-star.github.io/Adaz/family.html?role=parent"'
-            buildConfigField 'String', 'AUTH_SCHEME', '"adazfamily"'
-            buildConfigField 'String', 'AUTH_REDIRECT_URI', '"adazfamily://auth-callback"'
-            manifestPlaceholders = [authScheme: 'adazfamily']
-        }
+
     }
 
     buildFeatures { buildConfig true }
