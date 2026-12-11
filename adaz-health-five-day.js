@@ -40,7 +40,7 @@ const days=[
 ['Curl inclinado con mancuernas','Bíceps · flexión de codo con hombro extendido','1–2 × 8–10','2 min','Rango cómodo, sin balanceo.'],
 ['Curl martillo','Braquial y braquiorradial','1 × 10–12','2 min','Muñeca neutra, codos estables.']
 ]},
-{title:'Día 5 · Lower',focus:'Tren inferior B: rodilla, glúteos, isquios, pantorrilla, tobillo y estabilidad',main:[
+{title:'Día 5 · Legs',focus:'Piernas B: rodilla, glúteos, isquios, pantorrilla, tobillo y estabilidad',main:[
 ['Prensa o sentadilla goblet','Cuádriceps y glúteos · dominante de rodilla','2 × 8–10','3 min','Carga moderada, sin pruebas máximas.'],
 ['Hip thrust o puente de glúteos','Glúteo mayor · extensión de cadera','2 × 8–10','3 min','Termina sin hiperextender zona lumbar.'],
 ['Peso muerto rumano ligero con mancuernas','Isquios y glúteos · bisagra','1–2 × 8–10','3 min','Solo con técnica revisada; espalda neutra.'],
