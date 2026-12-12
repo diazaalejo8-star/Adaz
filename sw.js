@@ -1,4 +1,4 @@
-const CACHE = 'adaz-shell-v69';
+const CACHE = 'adaz-shell-v70';
 const SHELL_FILES = [
   './', './index.html', './rescate.html', './manifest.webmanifest', './icon.svg',
   './icon-192.png', './icon-512.png', './adaz-apple.css',
@@ -6,7 +6,6 @@ const SHELL_FILES = [
   './adaz-business-health.js', './adaz-personal-finance-training.js?v=1.4.0',
     './adaz-health-five-day.js?v=1.4.0',
     './adaz-study-system-v2.js?v=1.3.9', './adaz-study-system-v3.js?v=1.4.3', './adaz-year-plan.js', './adaz-operating-system.js', './adaz-calendar-tests.js',
-  './family.html', './adaz-family.js', './adaz-family-link.js', './manifest-family.webmanifest',
   './adaz-academy-curriculum.js', './adaz-academy-quests.js'
 ];
 const absolute = path => new URL(path, self.registration.scope).href;
@@ -49,8 +48,7 @@ self.addEventListener('fetch', event => {
         const fresh = await fetch(request, { cache: 'no-store' });
         if (fresh && fresh.ok) {
           const cache = await caches.open(CACHE);
-          // Cache each route under its own URL so Family remains an offline
-          // route instead of being accidentally stored as index.html.
+          // Cache each route under its own URL instead of storing it as index.html.
           await cache.put(request.url, fresh.clone());
         }
         return fresh;
