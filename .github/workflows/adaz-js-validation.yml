@@ -86,8 +86,8 @@ jobs:
               raise SystemExit("Obsolete four-day/swimming Health interface is still active")
           if "function injectTraining(){const p=$('#page-training');if(!p)return;let box=$('#adaz-strength-plan')" not in finance:
               raise SystemExit("Health mount point is not safely initialized")
-          if "const el=$('#adazSetHistory');if(!el)return;" not in finance:
-              raise SystemExit("Legacy Health history renderer needs a missing-element guard")
+          if "adazSetForm" in finance or "renderSets" in finance or "data-health-tab" in finance:
+              raise SystemExit("Obsolete Health form handlers must be removed from the finance module")
 
           for label in ["Día 1 Upper", "Día 2 Lower", "Día 3 Push", "Día 4 Pull", "Día 5 Legs", "Caminadora"]:
               if label not in planner:
