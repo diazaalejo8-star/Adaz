@@ -29,12 +29,12 @@
   };
   const week = {
     0: [['Flexible','Descanso físico','Día sin gimnasio: recuperación, familia, intereses y tiempo libre.'],['15–20 min','Revisión semanal','Revisa datos reales y define tres resultados concretos para la semana.']],
-    1: [['45–60 min','ICFES · Matemáticas','Problemas, gráficas y razonamiento; termina registrando la causa de tus errores.'],['Según rutina','Gimnasio · Día 1 Upper','Sigue ADAZ Health y la técnica indicada por el entrenador.']],
-    2: [['40–50 min','IELTS · Listening / Reading','Alterna habilidades y revisa respuestas con evidencia.'],['Según rutina','Gimnasio · Día 2 Lower','Sesión de tren inferior con técnica controlada.']],
-    3: [['35–45 min','Medicina · fundamentos','Un tema de biología, anatomía o fisiología; explica lo aprendido con tus palabras.'],['Flexible','Recuperación','Día sin fuerza programada; prioriza descanso y actividades personales.']],
-    4: [['45–60 min','ICFES · área más débil','Prioriza el área con menor precisión registrada; si no hay datos, rota entre las cinco áreas.'],['Según rutina','Gimnasio · Día 3 Push','Sesión de empuje con volumen moderado.']],
-    5: [['40–60 min','IELTS · Writing / Speaking','Alterna producción escrita y oral y revisa los criterios oficiales.'],['Según rutina','Gimnasio · Día 4 Pull','Sesión de tracción y brazos con técnica estable.'],['15–20 min opcionales','Caminadora','Cardio moderado y conversacional, solo si estás recuperado.']],
-    6: [['Según rutina','Gimnasio · Día 5 Legs','Última sesión de fuerza de la semana.'],['60–90 min','Evaluación o corrección','Alterna bloques cronometrados ICFES e IELTS con revisión posterior.'],['15–25 min','Oro Laminado · control operativo','Caja, compras, inventario, pedidos y margen; opcional si no hay operaciones pendientes.']]
+    1: [['45–60 min','ICFES · Matemáticas','Problemas, gráficas y razonamiento; termina registrando la causa de tus errores.'],['Según rutina','Gimnasio · Día 1 Push','Pecho, deltoides y tríceps según ADAZ Health.']],
+    2: [['40–50 min','IELTS · Listening / Reading','Alterna habilidades y revisa respuestas con evidencia.'],['Según rutina','Gimnasio · Día 2 Pull','Dorsales, espalda media y brazos según ADAZ Health.'],['10–20 min opcionales','Caminadora','Cardio moderado, solo si estás recuperado.']],
+    3: [['35–45 min','Medicina · fundamentos','Un tema de biología, anatomía o fisiología; explica lo aprendido con tus palabras.'],['Según rutina','Gimnasio · Día 3 Legs','Cuádriceps, isquios y glúteos con técnica controlada.']],
+    4: [['45–60 min','ICFES · área más débil','Prioriza el área con menor precisión registrada; si no hay datos, rota entre las cinco áreas.'],['Flexible','Recuperación','Día sin fuerza programada.']],
+    5: [['40–60 min','IELTS · Writing / Speaking','Alterna producción escrita y oral y revisa los criterios oficiales.'],['Según rutina','Gimnasio · Día 4 Upper','Segundo estímulo moderado de torso.'],['10–20 min opcionales','Caminadora','Cardio moderado y conversacional, solo si estás recuperado.']],
+    6: [['Según rutina','Gimnasio · Día 5 Lower','Segundo estímulo de piernas de la semana.'],['60–90 min','Evaluación o corrección','Alterna bloques cronometrados ICFES e IELTS con revisión posterior.'],['15–25 min','Oro Laminado · control operativo','Caja, compras, inventario, pedidos y margen; opcional si no hay operaciones pendientes.']]
   };
   const dayNames = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   function compactReminderCard() {
