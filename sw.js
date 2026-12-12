@@ -1,10 +1,10 @@
-const CACHE = 'adaz-shell-v70';
+const CACHE = 'adaz-shell-v71';
 const SHELL_FILES = [
   './', './index.html', './rescate.html', './manifest.webmanifest', './icon.svg',
   './icon-192.png', './icon-512.png', './adaz-apple.css',
   './adaz-extra.js', './adaz-integrations.js', './adaz-academy.js', './adaz-experience.js',
   './adaz-business-health.js', './adaz-personal-finance-training.js?v=1.4.0',
-    './adaz-health-five-day.js?v=1.4.0',
+    './adaz-health-five-day.js?v=1.4.1',
     './adaz-study-system-v2.js?v=1.3.9', './adaz-study-system-v3.js?v=1.4.3', './adaz-year-plan.js', './adaz-operating-system.js', './adaz-calendar-tests.js',
   './adaz-academy-curriculum.js', './adaz-academy-quests.js'
 ];
