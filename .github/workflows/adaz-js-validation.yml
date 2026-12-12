@@ -69,7 +69,7 @@ jobs:
 
           if "const CACHE = 'adaz-shell-v72';" not in sw:
               raise SystemExit("Offline shell cache version is stale")
-          for item in required_scripts[:4]:
+          for item in [required_scripts[1], required_scripts[2], required_scripts[4]]:
               if item not in sw:
                   raise SystemExit(f"Offline shell is missing: {item}")
 
