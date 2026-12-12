@@ -58,7 +58,7 @@ jobs:
 
           required_scripts = [
               'adaz-personal-finance-training.js?v=1.4.0',
-              'adaz-health-five-day.js?v=1.4.0',
+              'adaz-health-five-day.js?v=1.4.1',
               'adaz-study-system-v3.js?v=1.4.3',
               './adaz-operating-system.js',
           ]
@@ -66,7 +66,7 @@ jobs:
               if item not in html:
                   raise SystemExit(f"App is not loading the required module: {item}")
 
-          if "const CACHE = 'adaz-shell-v70';" not in sw:
+          if "const CACHE = 'adaz-shell-v71';" not in sw:
               raise SystemExit("Offline shell cache version is stale")
           for item in required_scripts[:3]:
               if item not in sw:
@@ -77,7 +77,7 @@ jobs:
           if "function render(){root=document.querySelector('#adaz-academy-v3')" not in academy:
               raise SystemExit("Academy root initialization is missing")
 
-          for label in ["Día 1 · Upper", "Día 2 · Lower", "Día 3 · Push", "Día 4 · Pull", "Día 5 · Legs"]:
+          for label in ["Día 1 · Push", "Día 2 · Pull", "Día 3 · Legs", "Día 4 · Upper", "Día 5 · Lower"]:
               if label not in health:
                   raise SystemExit(f"Five-day Health split missing: {label}")
           if "Caminadora" not in health or "data-h5-panel=\"cardio\"" not in health:
@@ -89,7 +89,7 @@ jobs:
           if "adazSetForm" in finance or "renderSets" in finance or "data-health-tab" in finance:
               raise SystemExit("Obsolete Health form handlers must be removed from the finance module")
 
-          for label in ["Día 1 Upper", "Día 2 Lower", "Día 3 Push", "Día 4 Pull", "Día 5 Legs", "Caminadora"]:
+          for label in ["Día 1 Push", "Día 2 Pull", "Día 3 Legs", "Día 4 Upper", "Día 5 Lower", "Caminadora"]:
               if label not in planner:
                   raise SystemExit(f"Daily planner is not aligned with Health: {label}")
           if "Natación" in planner or "swim-technical" in planner or "swim-efficiency" in planner:
@@ -107,16 +107,16 @@ jobs:
               raise SystemExit("Guided experience still points to the obsolete workout form")
           if "healthSwim" in business_health or "natación" in business_health.lower():
               raise SystemExit("Health dashboard still presents swimming as an active metric")
-          if "Split vigente:</b> Día 1 Upper · Día 2 Lower · Día 3 Push · Día 4 Pull · Día 5 Legs" not in html:
+          if "Split vigente:</b> Día 1 Push · Día 2 Pull · Día 3 Legs · Día 4 Upper · Día 5 Lower" not in html:
               raise SystemExit("Static Health fallback does not match the five-day split")
           if "#adazSetForm" in html or "data-health-tab=\"progress\"" in html:
               raise SystemExit("Index shortcuts still point to the obsolete Health form")
 
-          if gradle.count("versionCode 15") != 2 or "versionName '1.4.2'" not in gradle:
+          if gradle.count("versionCode 16") != 2 or "versionName '1.4.3'" not in gradle:
               raise SystemExit("Android app version must be 1.4.2 / versionCode 15")
           if "assemblePersonalDebug" not in apk_workflow or "assembleFamilyDebug" in apk_workflow or "app-family-debug.apk" in apk_workflow:
               raise SystemExit("Only the Personal APK may be built")
-          if "versionCode='15' versionName='1.4.2'" not in apk_workflow:
+          if "versionCode='16' versionName='1.4.3'" not in apk_workflow:
               raise SystemExit("APK metadata verification is stale")
 
           if 'adaz-family-link.js' in html or 'ADAZ Family' in html or 'id="page-family"' in html:
@@ -125,5 +125,5 @@ jobs:
               raise SystemExit("Academy or Health page container is missing")
           if "$$('.nav-btn[data-page]').forEach" not in html:
               raise SystemExit("Main navigation selector is missing")
-          print("ADAZ checks passed: JavaScript syntax, Academy initialization, Health five-day split, treadmill, offline cache, navigation, and Personal APK wiring.")
+          print("ADAZ checks passed: JavaScript syntax, Academy initialization, Health PPLUL split, anatomy, equipment alternatives and treadmill, offline cache, navigation, and Personal APK wiring.")
           PY
