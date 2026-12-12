@@ -66,7 +66,7 @@ jobs:
               if item not in html:
                   raise SystemExit(f"App is not loading the required module: {item}")
 
-          if "const CACHE = 'adaz-shell-v67';" not in sw:
+          if "const CACHE = 'adaz-shell-v68';" not in sw:
               raise SystemExit("Offline shell cache version is stale")
           for item in required_scripts[:3]:
               if item not in sw:
@@ -109,6 +109,8 @@ jobs:
               raise SystemExit("Health dashboard still presents swimming as an active metric")
           if "Split vigente:</b> Día 1 Upper · Día 2 Lower · Día 3 Push · Día 4 Pull · Día 5 Legs" not in html:
               raise SystemExit("Static Health fallback does not match the five-day split")
+          if "#adazSetForm" in html or "data-health-tab=\"progress\"" in html:
+              raise SystemExit("Index shortcuts still point to the obsolete Health form")
 
           if gradle.count("versionCode 15") != 2 or "versionName '1.4.2'" not in gradle:
               raise SystemExit("Android app version must be 1.4.2 / versionCode 15")
