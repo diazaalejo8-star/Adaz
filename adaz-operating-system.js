@@ -179,27 +179,28 @@
     const dayPlan = {
       1: [
         study('icfes-math','ICFES · Matemáticas','Trabaja resolución de problemas, interpretación de gráficas y razonamiento. Cierra con preguntas y registra por qué fallaste.', '45–60 min'),
-        gym('gym-upper','Gimnasio · Día 1 Upper','Sigue la rutina de tren superior de ADAZ Health con técnica supervisada.'),
+        gym('gym-push','Gimnasio · Día 1 Push','Pecho, deltoides y tríceps; sigue las variantes y el equipo indicado en ADAZ Health.'),
         treadmill('treadmill-a','Caminadora · cardio moderado','Opcional: 15–20 minutos a ritmo conversacional si estás recuperado; no persigas calorías.')
       ],
       2: [
         study('ielts-cycle','IELTS · '+ielts.name,'Prioriza '+ielts.name+'. '+(ielts.band!==null&&ielts.band!==undefined?'Última banda comparable: '+ielts.band+'/9 ('+evidenceLabel(ielts.source)+'). Meta: 8.0.':'No hay banda validada para esta habilidad; '+(ielts.accuracy!==null&&ielts.accuracy!==undefined?'la práctica reciente marca '+ielts.accuracy+'% en '+ielts.questions+' preguntas, solo como diagnóstico.':'recoge una primera evidencia comparable.'))+' Usa práctica oficial, retroalimentación y repasos espaciados.', '40–50 min'),
-        gym('gym-lower','Gimnasio · Día 2 Lower','Entrena tren inferior con recorrido controlado y deja margen; ajusta la sesión con tu entrenador.')
+        gym('gym-pull','Gimnasio · Día 2 Pull','Jalón, remo y brazos; usa las alternativas de equipo de ADAZ Health.')
       ],
       3: [
-        study('medicine-foundations','Medicina · '+medicineTopics[week%medicineTopics.length],'Estudia un fundamento y explícalo con tus propias palabras. Es formación introductoria, no práctica clínica.', '35–45 min')
+        study('medicine-foundations','Medicina · '+medicineTopics[week%medicineTopics.length],'Estudia un fundamento y explícalo con tus propias palabras. Es formación introductoria, no práctica clínica.', '35–45 min'),
+        gym('gym-legs','Gimnasio · Día 3 Legs','Cuádriceps, isquios, glúteos y core con volumen moderado.')
       ],
       4: [
         study('icfes-gap','ICFES · '+icfes.name,'Prioriza '+icfes.name+'. '+(icfes.accuracy===null?'Aún no hay resultados por área; se usa una rotación equilibrada.':'Precisión diagnóstica reciente: '+icfes.accuracy+'% en '+icfes.questions+' preguntas de '+icfes.tests+' evaluación(es). Esto orienta el estudio, no equivale al puntaje global ICFES.'), '45–60 min'),
-        gym('gym-push','Gimnasio · Día 3 Push','Sesión de empuje con volumen moderado, técnica estable y recuperación suficiente.')
+        gym('gym-rest','Recuperación · sin fuerza','Día sin sesión de fuerza programada; prioriza descanso y movilidad cómoda.')
       ],
       5: [
         study('ielts-production','IELTS · '+fridayCycle[week%fridayCycle.length],'Alterna producción escrita y oral. Usa los criterios públicos de IELTS para revisar claridad, desarrollo, coherencia y precisión.', '40–60 min'),
-        gym('gym-pull','Gimnasio · Día 4 Pull','Sesión de tracción y brazos; evita añadir series por fatiga o compensar días anteriores.'),
+        gym('gym-upper','Gimnasio · Día 4 Upper','Segundo estímulo moderado de torso; evita añadir ejercicios extra.'),
         treadmill('treadmill-b','Caminadora · cardio moderado','Opcional: 15–20 minutos suaves si la recuperación y la energía son buenas.')
       ],
       6: [
-        gym('gym-legs','Gimnasio · Día 5 Legs','Sesión de piernas con técnica supervisada; termina con margen y prioriza la recuperación.'),
+        gym('gym-lower','Gimnasio · Día 5 Lower','Segundo estímulo de piernas: rodilla, glúteos y pantorrilla, con técnica supervisada.'),
         study('weekend-assessment',week%2===0?'Evaluación ICFES · bloque cronometrado':'IELTS · práctica cronometrada','Cada dos semanas alterna una evaluación dirigida. Reserva 60–90 minutos como máximo para el bloque; divide las pruebas extensas en sesiones separadas y corrige después.', '60–90 min'),
         business('business-review','Oro Laminado · control operativo','Revisa caja, compras, inventario, pedidos y margen. Es opcional cuando no haya operaciones pendientes.')
       ],
@@ -278,12 +279,12 @@
   }
 
   const weeklyOverview = [
-    ['Lunes','ICFES Matemáticas','Día 1 · Upper + caminadora opcional'],
-    ['Martes','IELTS Listening / Reading','Día 2 · Lower'],
+    ['Lunes','ICFES Matemáticas','Día 1 · Push'],
+    ['Martes','IELTS Listening / Reading','Día 2 · Pull + caminadora opcional'],
     ['Miércoles','Medicina · fundamentos','Descanso físico'],
-    ['Jueves','ICFES · área más débil','Día 3 · Push'],
-    ['Viernes','IELTS Writing / Speaking','Día 4 · Pull + caminadora opcional'],
-    ['Sábado','Evaluación alternada + Oro Laminado','Día 5 · Legs'],
+    ['Jueves','ICFES · área más débil','Recuperación física'],
+    ['Viernes','IELTS Writing / Speaking','Día 4 · Upper + caminadora opcional'],
+    ['Sábado','Evaluación alternada + Oro Laminado','Día 5 · Lower'],
     ['Domingo','Revisión de 15–20 min','Descanso físico']
   ];
   function renderPlan() {
