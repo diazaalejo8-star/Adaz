@@ -11,8 +11,8 @@ android {
         applicationId 'com.adaz.personal'
         minSdk 24
         targetSdk 35
-        versionCode 14
-        versionName '1.4.1'
+        versionCode 15
+        versionName '1.4.2'
     }
 
     flavorDimensions += 'edition'
@@ -20,8 +20,8 @@ android {
         personal {
             dimension 'edition'
             applicationId 'com.adaz.personal'
-            versionCode 14
-            versionName '1.4.1'
+            versionCode 15
+            versionName '1.4.2'
             resValue 'string', 'app_name', 'ADAZ'
             buildConfigField 'String', 'START_URL', '"https://diazaalejo8-star.github.io/Adaz/index.html"'
             buildConfigField 'String', 'AUTH_SCHEME', '"adazpersonal"'
