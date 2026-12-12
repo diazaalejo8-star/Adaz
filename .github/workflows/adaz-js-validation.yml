@@ -61,14 +61,15 @@ jobs:
               'adaz-health-five-day.js?v=1.4.1',
               'adaz-study-system-v3.js?v=1.4.3',
               './adaz-operating-system.js',
+              './adaz-terminology-fix.js?v=1',
           ]
           for item in required_scripts:
               if item not in html:
                   raise SystemExit(f"App is not loading the required module: {item}")
 
-          if "const CACHE = 'adaz-shell-v71';" not in sw:
+          if "const CACHE = 'adaz-shell-v72';" not in sw:
               raise SystemExit("Offline shell cache version is stale")
-          for item in required_scripts[:3]:
+          for item in required_scripts[:4]:
               if item not in sw:
                   raise SystemExit(f"Offline shell is missing: {item}")
 
