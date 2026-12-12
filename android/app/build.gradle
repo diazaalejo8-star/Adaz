@@ -20,8 +20,8 @@ android {
         personal {
             dimension 'edition'
             applicationId 'com.adaz.personal'
-            versionCode 15
-            versionName '1.4.2'
+            versionCode 16
+            versionName '1.4.3'
             resValue 'string', 'app_name', 'ADAZ'
             buildConfigField 'String', 'START_URL', '"https://diazaalejo8-star.github.io/Adaz/index.html"'
             buildConfigField 'String', 'AUTH_SCHEME', '"adazpersonal"'
