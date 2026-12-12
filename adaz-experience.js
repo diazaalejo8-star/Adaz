@@ -25,7 +25,7 @@ const pages={
  ]},
  training:{title:'Entrena con intención y recupérate',desc:'La técnica, la calidad de cada sesión y el descanso importan más que completar una lista.',cards:[
   ['plan','Consulta tu rutina','Abre el día correspondiente y sigue los ejercicios en el orden indicado.','Ver rutina','anchor|#adaz-strength-plan'],
-  ['log','Guarda lo que hiciste','Anota un ejercicio o bloque de natación para recordar tu trabajo.','Registrar sesión','anchor|#adazSetForm'],
+  ['log','Guarda lo que hiciste','Anota una sesión de fuerza o caminadora para recordar tu trabajo.','Registrar sesión','anchor|#h5form'],
   ['wellness','Cuida tus hábitos diarios','Marca hábitos de alimentación e hidratación de forma sencilla, sin contar calorías.','Ver mis hábitos','anchor|#healthMealForm']
  ]},
  review:{title:'Aprende de tu semana, sin juzgarte',desc:'Una revisión útil termina con un ajuste concreto, no con una lista imposible.',cards:[
