@@ -66,7 +66,7 @@ jobs:
               if item not in html:
                   raise SystemExit(f"App is not loading the required module: {item}")
 
-          if "const CACHE = 'adaz-shell-v69';" not in sw:
+          if "const CACHE = 'adaz-shell-v70';" not in sw:
               raise SystemExit("Offline shell cache version is stale")
           for item in required_scripts[:3]:
               if item not in sw:
@@ -119,6 +119,8 @@ jobs:
           if "versionCode='15' versionName='1.4.2'" not in apk_workflow:
               raise SystemExit("APK metadata verification is stale")
 
+          if 'adaz-family-link.js' in html or 'ADAZ Family' in html or 'id="page-family"' in html:
+              raise SystemExit("Family shortcut or page must not be present in Personal edition")
           if 'id="page-academy"' not in html or 'id="page-training"' not in html:
               raise SystemExit("Academy or Health page container is missing")
           if "$$('.nav-btn[data-page]').forEach" not in html:
