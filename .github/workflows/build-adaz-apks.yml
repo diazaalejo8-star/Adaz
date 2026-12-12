@@ -58,13 +58,13 @@ jobs:
         run: |
           AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
           APK=android/app/build/outputs/apk/personal/debug/app-personal-debug.apk
-          "$AAPT" dump badging "$APK" | grep -F "versionCode='14' versionName='1.4.1'"
+          "$AAPT" dump badging "$APK" | grep -F "versionCode='15' versionName='1.4.2'"
           sha256sum "$APK"
 
       - name: Upload Personal APK only
         uses: actions/upload-artifact@v4
         with:
-          name: ADAZ-v1.4.1-Personal-APK
+          name: ADAZ-v1.4.2-Personal-APK
           if-no-files-found: error
           path: |
             android/app/build/outputs/apk/personal/debug/app-personal-debug.apk
