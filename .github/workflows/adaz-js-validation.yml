@@ -80,8 +80,16 @@ jobs:
           for label in ["Día 1 · Push", "Día 2 · Pull", "Día 3 · Legs", "Día 4 · Upper", "Día 5 · Lower"]:
               if label not in health:
                   raise SystemExit(f"Five-day Health split missing: {label}")
-          if "Caminadora" not in health or "data-h5-panel=\"cardio\"" not in health:
+          if "Caminadora" not in health or 'data-h5-panel="cardio"' not in health:
               raise SystemExit("Treadmill cardio panel is missing")
+          for target in ["Pectoral esternocostal", "Pectoral clavicular", "Deltoides lateral", "Dorsal ancho", "Romboides", "cabeza larga", "braquiorradial", "Isquiosurales", "Glúteo medio y menor", "Sóleo"]:
+              if target not in health:
+                  raise SystemExit(f"Anatomical coverage missing: {target}")
+          for equipment in ["Máquina de press horizontal", "Polea alta / máquina de jalón", "Máquina de remo con apoyo pectoral", "Prensa de piernas", "Máquina de curl femoral sentado", "Máquina de extensión de piernas"]:
+              if equipment not in health:
+                  raise SystemExit(f"Smart Fit equipment mapping missing: {equipment}")
+          if "Peso muerto rumano ligero con mancuernas" in health:
+              raise SystemExit("Duplicate old hinge exercise remains")
           if "data-health-panel=\"swim\"" in finance or "Día 1 · Full Body" in finance:
               raise SystemExit("Obsolete four-day/swimming Health interface is still active")
           if "function injectTraining(){const p=$('#page-training');if(!p)return;let box=$('#adaz-strength-plan')" not in finance:
@@ -94,7 +102,7 @@ jobs:
                   raise SystemExit(f"Daily planner is not aligned with Health: {label}")
           if "Natación" in planner or "swim-technical" in planner or "swim-efficiency" in planner:
               raise SystemExit("Swimming should not remain in the current Health schedule")
-          for label in ["Día 1 Upper", "Día 2 Lower", "Día 3 Push", "Día 4 Pull", "Día 5 Legs"]:
+          for label in ["Día 1 Push", "Día 2 Pull", "Día 3 Legs", "Día 4 Upper", "Día 5 Lower"]:
               if label not in year_plan:
                   raise SystemExit(f"Calendar weekly split missing: {label}")
           if "natación" in year_plan.lower() or "swim-wed" in year_plan or "swim-fri" in year_plan:
@@ -113,7 +121,7 @@ jobs:
               raise SystemExit("Index shortcuts still point to the obsolete Health form")
 
           if gradle.count("versionCode 16") != 2 or "versionName '1.4.3'" not in gradle:
-              raise SystemExit("Android app version must be 1.4.2 / versionCode 15")
+              raise SystemExit("Android app version must be 1.4.3 / versionCode 16")
           if "assemblePersonalDebug" not in apk_workflow or "assembleFamilyDebug" in apk_workflow or "app-family-debug.apk" in apk_workflow:
               raise SystemExit("Only the Personal APK may be built")
           if "versionCode='16' versionName='1.4.3'" not in apk_workflow:
